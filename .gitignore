@@ -1,0 +1,7 @@
+node_modules/
+kohidb
+kohidb-shm
+kohidb-wal
+*.log
+.playwright-mcp/
+.claude/settings.local.json

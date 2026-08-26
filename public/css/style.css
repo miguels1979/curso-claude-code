@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap');
+
+:root {
+  --bg: #0a0908;
+  --bg-elevated: #14120f;
+  --bg-input: #1c1915;
+  --border: #2c2720;
+  --text: #f2ece0;
+  --text-muted: #a49a89;
+  --accent: #cc9d4e;
+  --accent-hover: #e3b768;
+  --accent-soft: rgba(204, 157, 78, 0.12);
+  --error: #d97a6c;
+  --error-soft: rgba(217, 122, 108, 0.12);
+  --success: #8fae7c;
+  --success-soft: rgba(143, 174, 124, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(204, 157, 78, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(204, 157, 78, 0.05), transparent 45%);
+}
+
+h1, h2, h3 {
+  font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1.25rem;
+}
+
+/* Landing */
+.hero {
+  text-align: center;
+  max-width: 30rem;
+}
+
+.wordmark {
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--text);
+}
+
+.wordmark::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: var(--accent);
+  margin: 1.75rem auto;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin: 0 0 1rem;
+  font-weight: 400;
+}
+
+.philosophy {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 0.95rem;
+  margin: 0 0 2.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.9rem;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: inherit;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #14120f;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-block {
+  width: 100%;
+  text-align: center;
+}
+
+/* Cards / forms */
+.card {
+  width: 100%;
+  max-width: 24rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2.5rem 2.25rem;
+}
+
+.card-title {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-lead {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 2rem;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.field input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+}
+
+.form-footer {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.message {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  display: none;
+}
+
+.message.visible {
+  display: block;
+}
+
+.message.error {
+  background: var(--error-soft);
+  color: var(--error);
+  border: 1px solid rgba(217, 122, 108, 0.35);
+}
+
+.message.success {
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid rgba(143, 174, 124, 0.35);
+}
+
+/* Dashboard */
+.dashboard {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header .eyebrow {
+  margin: 0;
+}
+
+.logout {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.logout:hover {
+  color: var(--accent);
+}
+
+.greeting {
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.position-line {
+  color: var(--text-muted);
+  margin: 0 0 1.75rem;
+  font-size: 0.95rem;
+}
+
+.position-line strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.qr-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2rem;
+  text-align: center;
+  background: var(--bg-input);
+}
+
+.qr-square {
+  width: 9rem;
+  height: 9rem;
+  margin: 0 auto 1rem;
+  background:
+    repeating-linear-gradient(45deg, #000 0 4px, transparent 4px 8px),
+    var(--text);
+  border: 6px solid var(--text);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-square span {
+  background: var(--text);
+  color: #0a0908;
+  font-family: 'Zen Kaku Gothic New', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.5rem;
+}
+
+.qr-caption {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.loading {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
